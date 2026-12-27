@@ -578,13 +578,64 @@ And please, occasionally send a normal reel too.</div>
       Your words, your pace, your answer.
     </p>
 
-    <!-- FORM LINK PLACEHOLDER -->
-    <!-- Replace YOUR_FORM_LINK_HERE with your actual form URL -->
+  <div id="response-buttons" style="display:flex; flex-direction:column; gap:12px; margin-top:24px;">
+  <button class="form-link" style="border:none; cursor:pointer; width:100%; margin-top:0;" onclick="sendChoice('Yes, I would like to give this a chance.')">
+    Yes, let's see where this goes →
+  </button>
 
-    <a class="form-link" href="YOUR_FORM_LINK_HERE"
-       target="_blank" rel="noopener noreferrer">
-      Leave your response, Caterpillar →
-    </a>
+  <button class="nav-btn" style="width:100%;" onclick="sendChoice('I need a little time to think.')">
+    I need a little time.
+  </button>
+
+  <button class="nav-btn" style="width:100%;" onclick="sendChoice('I would rather stay friends.')">
+    I'd rather stay friends.
+  </button>
+</div>
+
+<p id="response-status" class="subtitle" role="status" aria-live="polite" style="display:none; font-size:20px; margin-top:24px;"></p>
+
+<p class="small-note" style="margin-top:20px;">
+  Your choice will be sent to the author. No explanation required.
+</p>
+
+<script>
+async function sendChoice(choice) {
+  const buttons = document.querySelectorAll('#response-buttons button');
+  const status = document.getElementById('response-status');
+
+  buttons.forEach(button => button.disabled = true);
+  status.style.display = 'block';
+  status.textContent = 'Sending your answer...';
+
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        access_key: '04d3486c-d41a-4729-8ee5-e9974b80752c',
+        subject: 'TE-AMO | Caterpillar responded',
+        from_name: 'TE-AMO',
+        message: choice
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error('Submission failed');
+    }
+
+    document.getElementById('response-buttons').style.display = 'none';
+    status.textContent = 'Thank you for telling me honestly, Caterpillar. ❧';
+  } catch (error) {
+    status.textContent = 'Something went wrong. You can try again.';
+    buttons.forEach(button => button.disabled = false);
+  }
+}
+</script>
 
     <p class="small-note" style="margin-top:25px">
       A response is entirely your choice.
