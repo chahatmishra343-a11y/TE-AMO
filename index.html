@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14251d">
+<title>A Study of an Unexpected Person</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --forest: #14251d;
+  --forest-light: #203a2c;
+  --paper: #eee9dc;
+  --paper-dark: #d9d0bc;
+  --gold: #b89a60;
+  --ink: #26372d;
+  --muted: #778174;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--forest);
+  color: var(--paper);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  z-index: 5;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--gold);
+  z-index: 20;
+  transition: width .5s;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  background: linear-gradient(to bottom, rgba(20,37,29,.95), transparent);
+}
+
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.page-number {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a8ad9d;
+}
+
+main {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.chapter {
+  min-height: 100vh;
+  padding: 120px 24px 100px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  animation: appear .8s ease;
+}
+
+.chapter.active { display: flex; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.paper {
+  background: var(--paper);
+  color: var(--ink);
+  width: min(700px, 100%);
+  padding: clamp(35px, 7vw, 75px);
+  position: relative;
+  box-shadow: 0 20px 80px rgba(0,0,0,.2);
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(184,154,96,.35);
+  pointer-events: none;
+}
+
+.eyebrow {
+  color: #8d7952;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 10px;
+  margin-bottom: 25px;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(48px, 8vw, 76px);
+  line-height: .98;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: clamp(36px, 6vw, 49px);
+  line-height: 1.05;
+  margin-bottom: 25px;
+}
+
+h3 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.95;
+  color: #536154;
+  margin-bottom: 17px;
+}
+
+.subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-style: italic;
+  color: #7c806d;
+  line-height: 1.5;
+}
+
+.gold-line {
+  height: 1px;
+  width: 55px;
+  background: var(--gold);
+  margin: 28px 0;
+}
+
+.small-note {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #92917e;
+}
+
+.poem {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  line-height: 1.65;
+  color: #354638;
+  white-space: pre-line;
+  margin: 25px 0;
+}
+
+.annotation {
+  border-left: 2px solid var(--gold);
+  padding: 4px 0 4px 18px;
+  margin: 25px 0;
+}
+
+.annotation p { margin: 0; }
+
+.letter {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  line-height: 1.8;
+  white-space: pre-line;
+  color: #354638;
+}
+
+.signature {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-style: italic;
+  color: #8d7952;
+  margin-top: 30px;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 45px;
+  gap: 15px;
+}
+
+.nav-btn {
+  border: 1px solid #9e987e;
+  background: transparent;
+  color: var(--ink);
+  padding: 12px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-btn:hover {
+  background: var(--forest);
+  color: var(--paper);
+  border-color: var(--forest);
+}
+
+.nav-btn:disabled {
+  opacity: .25;
+  cursor: not-allowed;
+}
+
+.cover {
+  text-align: center;
+  background: transparent;
+  color: var(--paper);
+  box-shadow: none;
+}
+
+.cover::before { display: none; }
+
+.cover .subtitle { color: #c0b99f; }
+
+.cover .gold-line {
+  margin: 35px auto;
+}
+
+.cover h1 { color: var(--paper); }
+
+.cover .small-note { color: #a9ae9e; }
+
+.cover .nav-btn {
+  color: var(--paper);
+  border-color: var(--gold);
+}
+
+.cover .nav-btn:hover {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+.caterpillar {
+  color: var(--gold);
+  font-size: 25px;
+  display: block;
+  margin: 20px 0;
+}
+
+.final-question {
+  text-align: center;
+}
+
+.final-question h2 { font-size: clamp(38px, 7vw, 55px); }
+
+.form-link {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 15px 25px;
+  background: var(--forest);
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.form-link:hover {
+  background: #355340;
+  transform: translateY(-2px);
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #879183;
+}
+
+@media(max-width: 600px) {
+  header { padding: 18px 22px; }
+  .chapter { padding: 100px 17px 65px; }
+  .paper { padding: 38px 27px; }
+  .poem { font-size: 21px; }
+  .letter { font-size: 18px; }
+  .navigation { margin-top: 30px; }
+  .nav-btn { padding: 11px 13px; font-size: 9px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header>
+  <div class="brand">A SMALL STUDY · VOL. I</div>
+  <div class="page-number" id="pageNumber">01 / 07</div>
+</header>
+
+<main>
+
+<!-- CHAPTER 1 -->
+<section class="chapter active" data-title="Cover">
+  <div class="paper cover">
+    <div class="eyebrow">A personal observation · An unofficial document</div>
+    <h1>A Study of an Unexpected Person</h1>
+    <div class="gold-line"></div>
+    <p class="subtitle">
+      An observation, a few questionable conclusions,
+      and something I should probably say.
+    </p>
+    <span class="caterpillar">❧</span>
+    <p class="small-note">PREPARED WITH UNNECESSARY ATTENTION TO DETAIL</p>
+    <div class="navigation" style="justify-content:center">
+      <button class="nav-btn next">OPEN THE FILE →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 2 -->
+<section class="chapter" data-title="Introduction">
+  <div class="paper">
+    <div class="eyebrow">Chapter I · The introduction</div>
+    <h2>On the curious nature of certain people.</h2>
+    <div class="gold-line"></div>
+
+    <p>
+      I wasn't looking for a story, nor was I particularly waiting
+      for a sign. You just happened to walk into the margins of
+      an otherwise occupied mind.
+    </p>
+
+    <p>
+      And somewhere along the way, an ordinary acquaintance
+      became someone I found myself wanting to understand a
+      little better.
+    </p>
+
+    <p>
+      This document is an attempt to explain that development.
+      It is not scientifically reliable. The author accepts
+      absolutely no responsibility for the conclusions.
+    </p>
+
+    <div class="annotation">
+      <p><i>Preliminary finding:</i> The subject appears to be
+      considerably more interesting than initially anticipated.</p>
+    </div>
+
+    <div class="navigation">
+      <button class="nav-btn prev">← PREVIOUS</button>
+      <button class="nav-btn next">CONTINUE →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 3 -->
+<section class="chapter" data-title="Observations">
+  <div class="paper">
+    <div class="eyebrow">Chapter II · Field observations</div>
+    <h2>Things worth noticing.</h2>
+    <div class="gold-line"></div>
+
+    <h3>01. The chill attitude</h3>
+    <p>
+      There is something amusing about how casually you approach
+      things. Whether that is wisdom or simply a lack of concern
+      remains under investigation.
+    </p>
+
+    <h3>02. The poems</h3>
+    <p>
+      You write. And I happen to enjoy reading what you write.
+      There is something lovely about discovering the thoughts
+      people choose to put into words.
+    </p>
+
+    <h3>03. The junior situation</h3>
+    <p>
+      A rather inconvenient administrative detail.
+      I will not be accepting complaints about the senior-junior
+      hierarchy at this time.
+    </p>
+
+    <h3>04. The humour</h3>
+    <p>
+      Occasionally questionable. Frequently unexpected.
+      Somehow, still entertaining.
+    </p>
+
+    <div class="navigation">
+      <button class="nav-btn prev">← PREVIOUS</button>
+      <button class="nav-btn next">CONTINUE →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 4 -->
+<section class="chapter" data-title="Caterpillar Chronicles">
+  <div class="paper">
+    <div class="eyebrow">Chapter III · Classified notes</div>
+    <h2>The Caterpillar Chronicles.</h2>
+    <div class="gold-line"></div>
+
+    <p>
+      A collection of observations concerning one particular
+      caterpillar. The nickname remains unexplained to the
+      general public.
+    </p>
+
+    <div class="annotation">
+      <h3>Observation A</h3>
+      <p>Subject possesses a remarkable ability to be casually
+      ridiculous without apparently noticing.</p>
+    </div>
+
+    <div class="annotation">
+      <h3>Observation B</h3>
+      <p>Subject occasionally behaves like a kid who has been
+      denied candy and has consequently concluded that nobody
+      loves him.</p>
+    </div>
+
+    <div class="annotation">
+      <h3>Observation C</h3>
+      <p>Subject's poems have been known to attract the author's
+      attention. Repeatedly.</p>
+    </div>
+
+    <div class="annotation">
+      <h3>Observation D</h3>
+      <p>Despite being a junior, subject has somehow managed
+      to become a topic of considerable research.</p>
+    </div>
+
+    <div class="annotation">
+      <h3>Final observation</h3>
+      <p>Despite all available evidence, the author has not
+      requested the subject's removal from the study.</p>
+    </div>
+
+    <div class="navigation">
+      <button class="nav-btn prev">← PREVIOUS</button>
+      <button class="nav-btn next">CONTINUE →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 5 -->
+<section class="chapter" data-title="The Poem">
+  <div class="paper">
+    <div class="eyebrow">Chapter IV · An unscheduled development</div>
+    <h2>Somewhere along the way.</h2>
+    <div class="gold-line"></div>
+
+    <p>
+      There are things one doesn't plan to notice.
+      And then there are people who make that rather difficult.
+    </p>
+
+    <div class="poem">Somewhere between your poems,
+your terribly questionable humour,
+and conversations that refuse
+to remain ordinary,
+
+I became a little curious about you.
+
+I don't know what to call it yet.
+I haven't decided what it should become.
+
+But I know that I like the person
+I'm slowly getting to know.
+
+No grand promises, Caterpillar.
+No predictions about forever.
+
+Just a little curiosity,
+a little affection,
+and the possibility of something
+neither of us has written before.</div>
+
+    <div class="navigation">
+      <button class="nav-btn prev">← PREVIOUS</button>
+      <button class="nav-btn next">CONTINUE →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 6 -->
+<section class="chapter" data-title="The Letter">
+  <div class="paper">
+    <div class="eyebrow">Chapter V · A note from the author</div>
+    <h2>One thing I should probably tell you.</h2>
+    <div class="gold-line"></div>
+
+    <div class="letter">Dear Caterpillar,
+
+I have been trying to find a sufficiently normal way to say this. Unfortunately, the author of this document is apparently incapable of choosing the straightforward route.
+
+So, here it is.
+
+I like you, Ayush.
+
+I like your poems, your chill attitude, your thoughts, and the occasional nonsense you bring into conversations. I like that I'm getting to know you, and I would quite like to know you better.
+
+I'm not asking for a grand declaration or an immediate answer. I simply wanted to be honest about something I've been feeling.
+
+Would you like to give this a chance? We can take things slowly and see where they go.
+
+And if you need time, or if you feel differently, you can tell me honestly. No pressure. I would rather have an honest answer than one given out of obligation.
+
+Keep writing, Caterpillar.
+
+And please, occasionally send a normal reel too.</div>
+
+    <div class="signature">— The author</div>
+
+    <div class="navigation">
+      <button class="nav-btn prev">← PREVIOUS</button>
+      <button class="nav-btn next">THE FINAL PAGE →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 7 -->
+<section class="chapter" data-title="The Question">
+  <div class="paper final-question">
+    <div class="eyebrow">Chapter VI · The question</div>
+    <span class="caterpillar">❧</span>
+
+    <h2>Shall we see where this goes?</h2>
+
+    <div class="gold-line" style="margin:28px auto"></div>
+
+    <p>
+      No rehearsed answers required. No expectations attached.
+      Just tell me what you think, whenever you're ready.
+    </p>
+
+    <p class="subtitle" style="font-size:20px">
+      Your words, your pace, your answer.
+    </p>
+
+    <!-- FORM LINK PLACEHOLDER -->
+    <!-- Replace YOUR_FORM_LINK_HERE with your actual form URL -->
+
+    <a class="form-link" href="YOUR_FORM_LINK_HERE"
+       target="_blank" rel="noopener noreferrer">
+      Leave your response, Caterpillar →
+    </a>
+
+    <p class="small-note" style="margin-top:25px">
+      A response is entirely your choice.
+    </p>
+
+    <div class="navigation">
+      <button class="nav-btn prev">← PREVIOUS</button>
+      <span class="small-note">END OF DOCUMENT · VOL. I</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  A STUDY OF AN UNEXPECTED PERSON · 2026
+</footer>
+
+<script>
+const chapters = [...document.querySelectorAll('.chapter')];
+const progress = document.getElementById('progress');
+const pageNumber = document.getElementById('pageNumber');
+let current = 0;
+
+function showChapter(index) {
+  if (index < 0 || index >= chapters.length) return;
+
+  chapters[current].classList.remove('active');
+  current = index;
+  chapters[current].classList.add('active');
+
+  progress.style.width =
+    ((current + 1) / chapters.length * 100) + '%';
+
+  pageNumber.textContent =
+    String(current + 1).padStart(2, '0') + ' / ' +
+    String(chapters.length).padStart(2, '0');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.next').forEach(button => {
+  button.addEventListener('click', () => showChapter(current + 1));
+});
+
+document.querySelectorAll('.prev').forEach(button => {
+  button.addEventListener('click', () => showChapter(current - 1));
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') showChapter(current + 1);
+  if (event.key === 'ArrowLeft') showChapter(current - 1);
+});
+
+showChapter(0);
+</script>
+
+</body>
+</html>
